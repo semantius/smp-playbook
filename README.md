@@ -10,10 +10,10 @@ records, rules and permissions are yours.
 
 ## What you get
 
-A working SaaS Management Platform module, modeled with you before anything is
-created: SaaS Application, Vendor, Contract, License, License Assignment, Renewal. Names and states are refined
-against your instance, and if a module like this already exists, your
-agent extends it instead of rebuilding.
+A working SaaS Management Platform module with these entities:
+SaaS Application, Vendor, Contract, License, License Assignment, Renewal. Where implementations diverge, your agent
+asks you to decide; if a module like this already exists, it extends it
+instead of rebuilding.
 
 ## Install
 
@@ -53,9 +53,9 @@ Build my SaaS Management Platform (SMP) module with Semantius, tracking AI
 and consumption-based spend alongside seat licenses.
 ```
 
-Your agent checks what already exists on your Semantius instance,
-proposes the model in short form for your challenge, then builds the
-approved model. You need a Semantius instance — the free tier is
+Your agent checks what already exists on your Semantius instance, asks
+the decisions where implementations diverge, shows the entity list, then
+builds it. You need a Semantius instance — the free tier is
 enough to start.
 
 ## License
