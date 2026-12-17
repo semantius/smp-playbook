@@ -20,7 +20,7 @@ module-exists check below — if it exists, extend it; if not, build it new:
 > licenses, and never miss a renewal. Build my SaaS Management Platform (SMP)
 > module with Semantius."
 
-Records — the module's entity list and the scope when every
+Entities — the module's entity list and the scope when every
 recommended answer is taken, adjusted only by naming rules and by
 deduplication against your instance:
 SaaS Application, Vendor, Contract, License, License Assignment, Renewal.
@@ -30,10 +30,10 @@ Products followed: Zylo, Flexera One, ServiceNow, Torii, BetterCloud.
 Notes — modeling facts the build applies:
 - Shadow IT is a status of SaaS Application (discovered, sanctioned,
   rejected), not an entity.
-- Subscription and License are one record in most leaders; a separate
-  Subscription record exists only when the subscription decision below says
+- Subscription and License are one entity in most leaders; a separate
+  Subscription entity exists only when the subscription decision below says
   so.
-- Renewal dates are computed from Contract dates; a Renewal record holds the
+- Renewal dates are computed from Contract dates; a Renewal entity holds the
   renewal work, ranked by savings potential.
 
 Requirements, checked first in step 1 — nothing is built before
@@ -63,11 +63,14 @@ skills updated and counted. Tell the user this list up front.
    for an existing module…". Then, from this skill's directory, run
    `bun scripts/check-module.ts`. It reports whether module
    `smp` ("SaaS Management Platform") already exists, and
-   ranks other modules by key-entity overlap. Exact hit or strong
-   overlap: extend/refine that module — never rebuild. Inspect
+   lists other modules holding these entities as overlap evidence.
+   Exact hit: extend that module — never rebuild. Overlap: judge it
+   yourself; generic entities prove nothing, domain entities suggest
+   this domain under another name — extend that module instead of
+   building a twin. Inspect
    existing entities (users, departments, people) and reuse via
    use-semantius deduplication.
-3. **Decisions.** The records above decide the scope; fields,
+3. **Decisions.** The entities above decide the scope; fields,
    lifecycle states, who takes each step, lists and the instance
    comparison are left to use-semantius. Ask only the decisions — do not present entities,
    relationships, states, cardinalities or roles; use-semantius
@@ -81,33 +84,33 @@ skills updated and counted. Tell the user this list up front.
    1. Track shadow IT — applications employees use without approval — or
       sanctioned applications only?
       Recommended: Sanctioned only, unless the prompt asks for shadow IT
-      - Sanctioned only → no record added; SaaS Application carries no
+      - Sanctioned only → no entity added; SaaS Application carries no
         discovery status
-      - Track shadow IT → no record added; SaaS Application gains a
+      - Track shadow IT → no entity added; SaaS Application gains a
         discovery status (discovered, sanctioned, rejected)
    2. App catalog with employee access requests and approvals, or IT-managed
       inventory only?
       Recommended: IT-managed only, unless the prompt asks for a catalog
-      - IT-managed only → no record added
+      - IT-managed only → no entity added
       - App catalog → adds App Catalog Listing and Access Request
    3. Subscription separate from License (owned rights vs consumed seats),
-      or one License record?
-      Recommended: One License record
-      - One License record → no record added
+      or one License entity?
+      Recommended: One License entity
+      - One License entity → no entity added
       - Separate → adds Subscription, one row per consumed seat
-   4. Workflows, alerts and optimization recommendations as records, or
+   4. Workflows, alerts and optimization recommendations as entities, or
       platform Tasks?
       Recommended: Platform Tasks
-      - Platform Tasks → no record added
-      - Own records → adds Automation Workflow, SaaS Alert and Optimization
+      - Platform Tasks → no entity added
+      - Own entities → adds Automation Workflow, SaaS Alert and Optimization
         Recommendation
    5. Track AI and consumption-based spend beside seat licenses?
       Recommended: No, unless the prompt asks
-      - No → no record added
-      - Yes → no record added; usage and cost fields on SaaS Application
-   6. Vendor as its own record, or a name on the application?
-      Recommended: Vendor record
-      - Vendor record → Vendor stays in the record list
+      - No → no entity added
+      - Yes → no entity added; usage and cost fields on SaaS Application
+   6. Vendor as its own entity, or a name on the application?
+      Recommended: Vendor entity
+      - Vendor entity → Vendor stays in the entity list
       - Name on the application → removes Vendor; vendor name and owner
         fields on SaaS Application
 4. **Build** per use-semantius, as module
