@@ -20,27 +20,21 @@ module-exists check below — if it exists, extend it; if not, build it new:
 > licenses, and never miss a renewal. Build my SaaS Management Platform (SMP)
 > module with Semantius."
 
-Entity hints — proposals, not schema. Names, states and
-cardinalities are refined with the user and deduplicated against your
-instance; expect them to differ:
+Records — the module's entity list and the scope when every
+recommended answer is taken, adjusted only by naming rules and by
+deduplication against your instance:
 SaaS Application, Vendor, Contract, License, License Assignment, Renewal.
 
-Domain notes — refined against how market leaders model this;
-challenge them like the hints:
-- Shadow IT is a status, not an entity: an application employees use without
-  approval moves discovered -> sanctioned/rejected (Torii application states;
-  ServiceNow calls it unmanaged).
-- Subscription and License are one thing in most leaders (Flexera:
-  subscriptions "can also be called SKUs, subscription plans, licenses,
-  license plans, or entitlements"); ServiceNow alone splits owned rights
-  (Entitlement) from consumed seats (Subscription, one row per user). Do not
-  model Subscription + License + License Assignment as three entities without
-  asking.
-- Renewal is mostly derived from contract dates and usage; leaders rank
-  renewals by savings potential rather than storing a renewal record per se.
-- Vendor is weak in the leaders (Zylo: Suppliers; Torii: Application Owner is
-  the first-class record); keep it only if vendor-level spend and contracts
-  matter to the user.
+Products followed: Zylo, Flexera One, ServiceNow, Torii, BetterCloud.
+
+Notes — modeling facts the build applies:
+- Shadow IT is a status of SaaS Application (discovered, sanctioned,
+  rejected), not an entity.
+- Subscription and License are one record in most leaders; a separate
+  Subscription record exists only when the subscription decision below says
+  so.
+- Renewal dates are computed from Contract dates; a Renewal record holds the
+  renewal work, ranked by savings potential.
 
 Requirements, checked first in step 1 — nothing is built before
 they are met, and anything missing is offered together, not one
@@ -73,28 +67,50 @@ skills updated and counted. Tell the user this list up front.
    overlap: extend/refine that module — never rebuild. Inspect
    existing entities (users, departments, people) and reuse via
    use-semantius deduplication.
-3. **Short-form challenge.** Entities, relationships, states,
-   cardinalities, roles/visibility, awkward cases — presented for the
-   user's challenge before anything is created. Domain modeling is
-   generated here, from the prompt and hints above; nothing is frozen. First ask upfront: "There are 5 decisions where
+3. **Decisions.** The records above decide the scope; fields,
+   lifecycle states, who takes each step, lists and the instance
+   comparison are left to use-semantius. Ask only the decisions — do not present entities,
+   relationships, states, cardinalities or roles; use-semantius
+   shows the entity list once, before anything is created. First
+   ask upfront: "There are 6 decisions where
    implementations diverge. Take the recommended options, or decide
    each yourself? We recommend deciding — the tailored model fits
-   better." Recommended = the bracketed defaults below, applied
-   without asking further. Deciding = walk the list; each is a real
-   divergence, not a modeling fact:
+   better." A reply that takes the recommended options, or no reply
+   at all, applies every recommended answer. Deciding = walk the
+   list:
    1. Track shadow IT — applications employees use without approval — or
-      sanctioned applications only? [sanctioned only, unless the prompt asks
-      for shadow IT]
+      sanctioned applications only?
+      Recommended: Sanctioned only, unless the prompt asks for shadow IT
+      - Sanctioned only → no record added; SaaS Application carries no
+        discovery status
+      - Track shadow IT → no record added; SaaS Application gains a
+        discovery status (discovered, sanctioned, rejected)
    2. App catalog with employee access requests and approvals, or IT-managed
-      inventory only? [IT-managed only, unless the prompt asks for a
-      catalog]
+      inventory only?
+      Recommended: IT-managed only, unless the prompt asks for a catalog
+      - IT-managed only → no record added
+      - App catalog → adds App Catalog Listing and Access Request
    3. Subscription separate from License (owned rights vs consumed seats),
-      or one License entity? [one License entity]
+      or one License record?
+      Recommended: One License record
+      - One License record → no record added
+      - Separate → adds Subscription, one row per consumed seat
    4. Workflows, alerts and optimization recommendations as records, or
-      platform Tasks? [platform Tasks]
-   5. Track AI and consumption-based spend beside seat licenses? [no, unless
-      the prompt asks]
-4. **Build** the approved model per use-semantius, as module
+      platform Tasks?
+      Recommended: Platform Tasks
+      - Platform Tasks → no record added
+      - Own records → adds Automation Workflow, SaaS Alert and Optimization
+        Recommendation
+   5. Track AI and consumption-based spend beside seat licenses?
+      Recommended: No, unless the prompt asks
+      - No → no record added
+      - Yes → no record added; usage and cost fields on SaaS Application
+   6. Vendor as its own record, or a name on the application?
+      Recommended: Vendor record
+      - Vendor record → Vendor stays in the record list
+      - Name on the application → removes Vendor; vendor name and owner
+        fields on SaaS Application
+4. **Build** per use-semantius, as module
    "SaaS Management Platform" with slug `smp` — exactly
    that name and slug, so the next run's check finds it. Verify:
    module verification ends "Nothing created or changed".
