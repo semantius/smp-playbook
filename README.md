@@ -1,11 +1,11 @@
 # SMP Playbook
 
-Free SaaS Management Platform (SMP) playbook skill — give it to Meta Muse, Grok Bot or Claude Code and your agent builds it for you: saas application, vendor, contract, license, and more.
+Free SaaS Management Platform (SMP) playbook skill — give it to Meta Muse, Grok Bot or Claude Code and your agent builds it for you: SaaS Application, Vendor, Contract, License, and more.
 
 See every SaaS app your company pays for, cut wasted licenses, and never miss a renewal. Your agent builds it as a module on
 [Semantius](https://www.semantius.com), the agent-first operational
 data platform — free tier, or self-host it and keep your data. No
-per-seat SMP license, no vendor pipeline you cannot change: the
+per-seat SMP license, no vendor lock-in: the
 records, rules and permissions are yours.
 
 ## What you get
