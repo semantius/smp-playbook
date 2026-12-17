@@ -7,9 +7,11 @@
 //   2. Overlap: which other modules already hold this playbook's key
 //      entities, ranked by how many they hold?
 //
-// Exact hit or strong overlap means extend that module, never rebuild.
-// Entity matching is by normalized label (singular/plural), so renamed
-// entities are missed; the ranked list is evidence, not a verdict.
+// Exact hit means extend that module, never rebuild. Overlap is
+// evidence for the agent to judge: generic entities (Vendor, Contract)
+// prove nothing, domain entities (Candidate, SaaS Application) suggest
+// a differently named twin. No threshold verdict. Entity matching is
+// by normalized label (singular/plural), so renamed entities are missed.
 //
 // Usage: bun scripts/check-module.ts
 // Output: JSON on stdout. Exit 0 = check ran, 1 = CLI missing or failed.
@@ -115,9 +117,7 @@ console.log(
       truncated,
       verdict: exactByName
         ? "exists: extend this module, never rebuild"
-        : overlap.length && overlap[0].matched >= Math.ceil(KEY_ENTITIES.length / 2)
-          ? "strong overlap: likely extend the top module, confirm with the user"
-          : "no exact module and no strong overlap: build new",
+        : "no exact module: judge the overlap evidence; build new unless a listed module is this domain under another name",
     },
     null,
     2,
