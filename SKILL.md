@@ -28,11 +28,6 @@ SaaS Application, Vendor, Contract, License, License Assignment, Renewal.
 Products followed: Zylo, Flexera One, ServiceNow, Torii, BetterCloud.
 
 Notes — modeling facts the build applies:
-- Shadow IT is a status of SaaS Application (discovered, sanctioned,
-  rejected), not an entity.
-- Subscription and License are one entity in most leaders; a separate
-  Subscription entity exists only when the subscription decision below says
-  so.
 - Renewal dates are computed from Contract dates; a Renewal entity holds the
   renewal work, ranked by savings potential.
 
@@ -96,8 +91,10 @@ skills updated and counted. Tell the user this list up front.
    3. Subscription separate from License (owned rights vs consumed seats),
       or one License entity?
       Recommended: One License entity
-      - One License entity → no entity added
-      - Separate → adds Subscription, one row per consumed seat
+      - One License entity → no entity added; License holds the owned
+        rights, License Assignment the consumed seats
+      - Separate → adds Subscription as the consumed seat, replacing License
+        Assignment; License keeps the owned rights
    4. Workflows, alerts and optimization recommendations as entities, or
       platform Tasks?
       Recommended: Platform Tasks
