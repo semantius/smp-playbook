@@ -87,13 +87,12 @@ skills updated and counted. Tell the user this list up front.
       Recommended: IT-managed only, unless the prompt asks for a catalog
       - IT-managed only → no entity added
       - App catalog → adds App Catalog Listing and Access Request
-   3. Subscription separate from License (owned rights vs consumed seats),
-      or one License entity?
-      Recommended: One License entity
-      - One License entity → no entity added; License holds the owned
-        rights, License Assignment the consumed seats
-      - Separate → adds Subscription as the consumed seat, replacing License
-        Assignment; License keeps the owned rights
+   3. Per-user seat records, or seat counts only on License?
+      Recommended: Per-user seat records
+      - Per-user seat records → License Assignment stays; one row per user
+        holding a seat, usage and reclaim tracked per person
+      - Seat counts only → removes License Assignment; License carries seats
+        bought, assigned and unused as counts
    4. Workflows, alerts and optimization recommendations as entities, or
       platform Tasks?
       Recommended: Platform Tasks
