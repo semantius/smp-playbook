@@ -2,9 +2,9 @@
 name: smp-playbook
 description: >-
   Build a free SaaS Management Platform (SMP) module on Semantius. Use for
-  requests to build a free SMP, saas management, saas license management,
-  shadow it or wasted licenses system, in any wording. Typical entities: SaaS
-  Application, Vendor, Contract, License, License Assignment, Renewal.
+  requests to build a free SMP, saas management, shadow it or saas license
+  management system, in any wording. Typical entities: SaaS Application,
+  Vendor, Contract, License, License Assignment, Renewal.
 dependencies:
   - use-semantius
 ---
@@ -20,7 +20,7 @@ module-exists check below — if it exists, extend it; if not, build it new:
 > licenses, and never miss a renewal. Build my SaaS Management Platform (SMP)
 > module with Semantius."
 
-Entity hints from the catalog — proposals, not schema. Names, states and
+Entity hints — proposals, not schema. Names, states and
 cardinalities are refined with the user and deduplicated against your
 instance; expect them to differ:
 SaaS Application, Vendor, Contract, License, License Assignment, Renewal.
@@ -80,16 +80,17 @@ skills updated and counted. Tell the user this list up front.
    fact; the bracketed default applies when the user has no
    preference:
    1. Track shadow IT — applications employees use without approval — or
-      sanctioned applications only? [shadow IT included, as application
-      status]
+      sanctioned applications only? [sanctioned only, unless the prompt asks
+      for shadow IT]
    2. App catalog with employee access requests and approvals, or IT-managed
-      inventory only? [catalog + access requests]
+      inventory only? [IT-managed only, unless the prompt asks for a
+      catalog]
    3. Subscription separate from License (owned rights vs consumed seats),
       or one License entity? [one License entity]
    4. Workflows, alerts and optimization recommendations as records, or
       platform Tasks? [platform Tasks]
-   5. Track AI and consumption-based spend beside seat licenses? [yes, as
-      usage/cost on the application]
+   5. Track AI and consumption-based spend beside seat licenses? [no, unless
+      the prompt asks]
 4. **Build** the approved model per use-semantius, as module
    "SaaS Management Platform" with slug `smp` — exactly
    that name and slug, so the next run's check finds it. Verify:
