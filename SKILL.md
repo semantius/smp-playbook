@@ -28,8 +28,7 @@ SaaS Application, Vendor, Contract, License, License Assignment, Renewal.
 Products followed: Zylo, Flexera One, ServiceNow, Torii, BetterCloud.
 
 Notes — modeling facts the build applies:
-- Renewal dates are computed from Contract dates; a Renewal entity holds the
-  renewal work, ranked by savings potential.
+- Renewal dates are computed from Contract dates, not entered.
 
 Requirements, checked first in step 1 — nothing is built before
 they are met, and anything missing is offered together, not one
