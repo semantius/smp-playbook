@@ -76,9 +76,12 @@ skills updated and counted. Tell the user this list up front.
 3. **Short-form challenge.** Entities, relationships, states,
    cardinalities, roles/visibility, awkward cases — presented for the
    user's challenge before anything is created. Domain modeling is
-   generated here, from the prompt and hints above; nothing is frozen. Ask these first — each is a real divergence, not a modeling
-   fact; the bracketed default applies when the user has no
-   preference:
+   generated here, from the prompt and hints above; nothing is frozen. First ask upfront: "There are 5 decisions where
+   implementations diverge. Take the recommended options, or decide
+   each yourself? We recommend deciding — the tailored model fits
+   better." Recommended = the bracketed defaults below, applied
+   without asking further. Deciding = walk the list; each is a real
+   divergence, not a modeling fact:
    1. Track shadow IT — applications employees use without approval — or
       sanctioned applications only? [sanctioned only, unless the prompt asks
       for shadow IT]
