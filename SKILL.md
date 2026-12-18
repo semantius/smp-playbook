@@ -25,7 +25,7 @@ recommended answer is taken, adjusted only by naming rules and by
 deduplication against your instance:
 SaaS Application, Vendor, Contract, License, License Assignment, Renewal.
 
-Products followed: Zylo, Flexera One, ServiceNow, Torii, BetterCloud.
+Similar products: Zylo, Flexera One, ServiceNow, Torii, BetterCloud.
 
 Notes — modeling facts the build applies:
 - Renewal dates are computed from Contract dates, not entered.
