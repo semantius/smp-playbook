@@ -39,7 +39,7 @@ const call = <T>(tool: string, args: object): T => {
     const timedOut = (r.error as NodeJS.ErrnoException | undefined)?.code === "ETIMEDOUT";
     console.error(
       timedOut
-        ? `semantius CLI timed out (${tool}) after 30s — network or instance unreachable, not an install problem. Check connectivity and retry.`
+        ? `semantius CLI timed out (${tool}) after 30s: network or instance unreachable, not an install problem. Check connectivity and retry.`
         : `semantius CLI failed (${tool}): ${r.error?.message ?? r.stderr ?? r.status}`,
     );
     if (!timedOut) {
