@@ -69,12 +69,17 @@ skills updated and counted. Tell the user this list up front.
    comparison are left to use-semantius. Ask only the decisions — do not present entities,
    relationships, states, cardinalities or roles; use-semantius
    shows the entity list once, before anything is created. First
-   ask upfront: "There are 6 decisions where
-   implementations diverge. Take the recommended options, or decide
-   each yourself? We recommend deciding — the tailored model fits
-   better." A reply that takes the recommended options, or no reply
-   at all, applies every recommended answer. Deciding = walk the
-   list:
+   read the initial request against the decisions below: a decision
+   the request already answers, in either direction, is taken as
+   answered and is not asked again. Then ask upfront, counting only
+   the decisions still open and naming the ones taken from the
+   request: "There are N decisions where implementations diverge.
+   Take the recommended options, or decide each yourself? We
+   recommend deciding — the tailored model fits better." If the
+   request answered all 6, ask nothing. A reply that takes the
+   recommended options, or no reply at all, applies every
+   recommended answer to the open decisions. Deciding = walk the
+   open decisions in this list:
    1. Track shadow IT — applications employees use without approval — or
       sanctioned applications only?
       Recommended: Sanctioned only, unless the prompt asks for shadow IT
