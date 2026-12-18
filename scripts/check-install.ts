@@ -7,7 +7,7 @@
 // Output: JSON verdicts. "stop" = missing prerequisite, give the
 // install instruction and stop. "warn" = proceed, but tell the user
 // the command. The agent re-reads both skills after running this,
-// unconditionally — no changed-detection parsing.
+// unconditionally, no changed-detection parsing.
 import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
