@@ -134,8 +134,13 @@ skills updated and counted. Tell the user this list up front.
          fields on SaaS Application
 4. **Build** per use-semantius, as module
    "SaaS Management Platform" with slug `smp`, exactly
-   that name and slug, so the next run's check finds it. Verify:
-   module verification ends "Nothing created or changed".
+   that name and slug, so the next run's check finds it. The
+   entity list above, adjusted by the decision answers, is the
+   decided scope: hand it over as decided, and confirm it with
+   the user as yes, or add, drop or rename. Never ask
+   all-entities versus core-entities; that re-decides scope the
+   user already settled. Verify: module verification ends
+   "Nothing created or changed".
 5. **Report the counts first.** The final response opens with the
    verification run's `first line:` unchanged: entities, fields,
    rules and relationships created. These numbers are the headline
