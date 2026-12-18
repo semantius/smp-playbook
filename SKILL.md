@@ -2,9 +2,11 @@
 name: smp-playbook
 description: >-
   Build a free SaaS Management Platform (SMP) module on Semantius. Use for
-  requests to build a free SMP, saas management, shadow it or saas license
+  requests to build a SMP, saas management, shadow it or saas license
   management system, in any wording. Typical entities: SaaS Application,
-  Vendor, Contract, License, License Assignment, Renewal.
+  Vendor, Contract, License, License Assignment, Renewal. Agent-first system
+  of record: entities, relationships, roles, permissions, rules and business
+  logic, from a data model driven by metadata.
 dependencies:
   - use-semantius
 ---
