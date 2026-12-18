@@ -84,9 +84,15 @@ skills updated and counted. Tell the user this list up front.
    wait for the answer before the next. Never present all
    decisions at once and never ask for reply codes like 1a 2b;
    each question carries its own context, because facts shown
-   earlier are lost by the time the question is read. The list:
+   earlier are lost by the time the question is read. The
+   decisions are the scope: after them, no second scope
+   question, in particular no all-entities versus
+   core-entities split; that re-decides what the answers
+   already decided. The list:
    1. Track shadow IT (applications employees use without approval), or
       sanctioned applications only?
+      Facts: All five researched products detect shadow IT as a status or
+         discovery state on the application, never as its own entity.
       a. Sanctioned only (recommended, unless the prompt asks for shadow
          IT) → no entity added; SaaS Application carries no discovery
          status
@@ -94,10 +100,14 @@ skills updated and counted. Tell the user this list up front.
          discovery status (discovered, sanctioned, rejected)
    2. App catalog with employee access requests and approvals, or IT-managed
       inventory only?
+      Facts: App catalog with access requests is real in Zylo, Torii and
+         BetterCloud; Flexera One and ServiceNow lean IT-managed.
       a. IT-managed only (recommended, unless the prompt asks for a
          catalog) → no entity added
       b. App catalog → adds App Catalog Listing and Access Request
    3. Per-user seat records, or seat counts only on License?
+      Facts: License Assignment is a per-user seat record in all five:
+         license holder, seat, allocation, user access.
       a. Per-user seat records (recommended) → License Assignment stays;
          one row per user holding a seat, usage and reclaim tracked per
          person
@@ -105,13 +115,20 @@ skills updated and counted. Tell the user this list up front.
          seats bought, assigned and unused as counts
    4. Workflows, alerts and optimization recommendations as entities, or
       platform Tasks?
+      Facts: Workflows, alerts and recommendations exist in all five as
+         product features, not as records the user maintains.
       a. Platform Tasks (recommended) → no entity added
       b. Own entities → adds Automation Workflow, SaaS Alert and
          Optimization Recommendation
    5. Track AI and consumption-based spend beside seat licenses?
+      Facts: AI and consumption spend sits beside seat licenses in the newer
+         products; classic SMPs count seats only.
       a. No (recommended, unless the prompt asks) → no entity added
       b. Yes → no entity added; usage and cost fields on SaaS Application
    6. Vendor as its own entity, or a name on the application?
+      Facts: Vendor is weak everywhere: Suppliers, a field,
+         Company/Publisher, Application Owner. Keeping it is a modeling
+         choice, not market evidence.
       a. Vendor entity (recommended) → Vendor stays in the entity list
       b. Name on the application → removes Vendor; vendor name and owner
          fields on SaaS Application
