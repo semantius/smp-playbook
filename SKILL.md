@@ -78,8 +78,13 @@ skills updated and counted. Tell the user this list up front.
    recommend deciding: the tailored model fits better." If the
    request answered all 6, ask nothing. A reply that takes the
    recommended options, or no reply at all, applies every
-   recommended answer to the open decisions. Deciding = walk the
-   open decisions in this list:
+   recommended answer to the open decisions. Deciding = one
+   decision per message, in list order: the question, the facts
+   behind it, and its lettered options in the same message, then
+   wait for the answer before the next. Never present all
+   decisions at once and never ask for reply codes like 1a 2b;
+   each question carries its own context, because facts shown
+   earlier are lost by the time the question is read. The list:
    1. Track shadow IT (applications employees use without approval), or
       sanctioned applications only?
       a. Sanctioned only (recommended, unless the prompt asks for shadow
