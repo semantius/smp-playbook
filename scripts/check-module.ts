@@ -20,7 +20,7 @@ import { spawnSync } from "node:child_process";
 
 const MODULE_NAME = "SaaS Management Platform";
 const MODULE_SLUG = "smp";
-const KEY_ENTITIES: string[] = ["SaaS Application","Vendor","Contract","License","License Assignment","Renewal"];
+const KEY_ENTITIES: string[] = ["Department","Employee","Integration","SaaS Application","Vendor","Contract","Renewal","Application Usage","License","Optimization Opportunity","Access Policy","Access Request","Access Review","Access Review Item","Application Account","Application Budget","Software Expense","Compliance Certification","Risk Finding","Security Review","Approval Step","Software Request","Application Ownership","Contract Line Item","License Assignment","License Reclaim Rule Template"];
 
 type Module = { id: number; module_name: string; module_slug: string };
 type Entity = {
@@ -30,7 +30,56 @@ type Entity = {
   module_id: number;
 };
 
-const call = <T>(tool: string, args: object): T => {
+const fail = (message: string): never => {
+  console.error(message);
+  process.exit(1);
+};
+
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  typeof value === "object" && value !== null && !Array.isArray(value);
+
+const validateModules = (value: unknown): Module[] => {
+  if (!Array.isArray(value)) {
+    fail("semantius CLI returned unexpected output for read_module: expected a JSON array of modules.");
+  }
+  for (const item of value as unknown[]) {
+    if (
+      !isRecord(item) ||
+      typeof item.id !== "number" ||
+      typeof item.module_name !== "string" ||
+      typeof item.module_slug !== "string"
+    ) {
+      fail(
+        "semantius CLI returned unexpected output for read_module: each module needs a numeric id and string module_name and module_slug.",
+      );
+    }
+  }
+  return value as Module[];
+};
+
+const validateEntities = (value: unknown): Entity[] => {
+  if (!Array.isArray(value)) {
+    fail("semantius CLI returned unexpected output for read_entity: expected a JSON array of entities.");
+  }
+  for (const item of value as unknown[]) {
+    const labelOk = (label: unknown) =>
+      label === undefined || label === null || typeof label === "string";
+    if (
+      !isRecord(item) ||
+      typeof item.table_name !== "string" ||
+      !labelOk(item.singular_label) ||
+      !labelOk(item.plural_label) ||
+      typeof item.module_id !== "number"
+    ) {
+      fail(
+        "semantius CLI returned unexpected output for read_entity: each entity needs a string table_name, string or null singular_label and plural_label, and a numeric module_id.",
+      );
+    }
+  }
+  return value as Entity[];
+};
+
+const call = (tool: string, args: object): unknown => {
   const r = spawnSync("semantius", ["call", "crud", tool, JSON.stringify(args)], {
     encoding: "utf8",
     timeout: 30_000,
@@ -47,22 +96,45 @@ const call = <T>(tool: string, args: object): T => {
     }
     process.exit(1);
   }
-  return JSON.parse(r.stdout) as T;
+  try {
+    return JSON.parse(r.stdout) as unknown;
+  } catch {
+    return fail(
+      `semantius CLI returned unexpected output for ${tool}: expected JSON. Check the CLI version and sign-in, then retry.`,
+    );
+  }
 };
 
-const normalize = (s: string): string =>
-  s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().replace(/s$/, "");
+const normalize = (s: string): string => {
+  const words = s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  if (!words) return words;
+  const parts = words.split(" ");
+  let last = parts[parts.length - 1];
+  if (last.length > 3 && last.endsWith("ies")) {
+    last = `${last.slice(0, -3)}y`;
+  } else if (/(ches|shes|sses|xes|zes)$/.test(last)) {
+    last = last.slice(0, -2);
+  } else if (last.endsWith("s") && !last.endsWith("ss")) {
+    last = last.slice(0, -1);
+  }
+  parts[parts.length - 1] = last;
+  return parts.join(" ");
+};
 
 const MODULE_LIMIT = 1000;
 const ENTITY_LIMIT = 5000;
-const modules = call<Module[]>("read_module", {
-  select: "id,module_name,module_slug",
-  limit: MODULE_LIMIT,
-});
-const entities = call<Entity[]>("read_entity", {
-  select: "table_name,singular_label,plural_label,module_id",
-  limit: ENTITY_LIMIT,
-});
+const modules = validateModules(
+  call("read_module", {
+    select: "id,module_name,module_slug",
+    limit: MODULE_LIMIT,
+  }),
+);
+const entities = validateEntities(
+  call("read_entity", {
+    select: "table_name,singular_label,plural_label,module_id",
+    limit: ENTITY_LIMIT,
+  }),
+);
 const truncated =
   modules.length >= MODULE_LIMIT || entities.length >= ENTITY_LIMIT;
 if (truncated) {
