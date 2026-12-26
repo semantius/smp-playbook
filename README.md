@@ -1,8 +1,8 @@
 # SMP Playbook
 
 Free SaaS Management Platform (SMP) playbook skill: give it to Meta Muse,
-Grok Bot or Claude Code and your agent builds it for you: Department,
-Employee, Integration, SaaS Application, and more.
+Grok Bot or Claude Code and your agent builds it for you: Application,
+Department, Vendor, Contract, and more.
 
 See every SaaS app your company pays for, cut wasted licenses, and never
 miss a renewal. Your agent builds it as a module on
@@ -13,22 +13,23 @@ records, rules and permissions are yours.
 
 ## What you get
 
-A working SaaS Management Platform module. The common setup includes SaaS
-application inventory, Contracts and renewals, License and usage
-optimization, Access requests, provisioning and reviews, SaaS spend
-management.
+A working SaaS Management Platform module. The common setup includes
+Application inventory, Contract management, License management, Application
+accounts, Renewal management, Employee offboarding, Spend tracking,
+Application discovery, Access requests, New software requests, Usage
+tracking, Employee onboarding.
 
-Common setup entities: Department, Employee, Integration, SaaS Application,
-Vendor, Contract, Renewal, Application Usage, License, Optimization
-Opportunity, Access Policy, Access Request, Access Review, Access Review
-Item, Application Account, Application Budget, Software Expense, Contract
-Line Item, License Assignment.
+Common setup entities: Application, Department, Vendor, Contract, License,
+Application Account, Employee, Renewal, Offboarding, Offboarding Item,
+License Assignment, Spend Transaction, Discovered Application, Access
+Request, Software Request, Usage Record, Onboarding, Onboarding Item.
 
-Also available in the questionnaire: Security and compliance reviews,
-Software requests and approvals.
+Also available in the questionnaire: License assignments, Vendor contacts,
+Application owners, Security reviews, Access reviews, License reclamation,
+Software budgets.
 
 We recommend a short questionnaire first, so the setup fits your
-company. Or your agent can implement the common answers. If a module
+company. Or your agent can implement the common setup. If a module
 like this already exists, it extends it instead of rebuilding.
 
 ## Install
@@ -50,27 +51,9 @@ After installation, instruct your agent to build the module:
 Build my SaaS Management Platform (SMP) module with Semantius.
 ```
 
-Add your details to customize the system, for example:
-
-```
-Build my SaaS Management Platform (SMP) module with Semantius, including
-shadow IT discovery: applications employees use without approval, with a
-sanctioning workflow.
-```
-
-```
-Build my SaaS Management Platform (SMP) module with Semantius, with an app
-catalog and access requests employees submit for approval.
-```
-
-```
-Build my SaaS Management Platform (SMP) module with Semantius, tracking AI
-and consumption-based spend alongside seat licenses.
-```
-
 Your agent checks what already exists on your Semantius instance. We
 recommend a short questionnaire first, so the setup fits your company.
-Or your agent can implement the common answers. Then it shows the
+Or your agent can implement the common setup. Then it shows the
 entity list and builds it. You need a Semantius instance; the free tier is
 enough to start.
 

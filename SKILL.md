@@ -2,14 +2,14 @@
 name: smp-playbook
 description: >-
   Build a free SaaS Management Platform (SMP) module on Semantius. Use for
-  requests to build a SMP, saas management, shadow it or saas license
-  management system, in any wording. Typical entities: Department, Employee,
-  Integration, SaaS Application, Vendor, Contract, Renewal, Application Usage,
-  License, Optimization Opportunity, Access Policy, Access Request, Access
-  Review, Access Review Item, Application Account, Application Budget,
-  Software Expense, Contract Line Item, License Assignment. Agent-first system
-  of record: entities, relationships, roles, permissions, rules and business
-  logic, from a data model driven by metadata.
+  requests to build an SMP, saas management, shadow it or saas license
+  management system, in any wording. Typical entities: Application,
+  Department, Vendor, Contract, License, Application Account, Employee,
+  Renewal, Offboarding, Offboarding Item, License Assignment, Spend
+  Transaction, Discovered Application, Access Request, Software Request, Usage
+  Record, Onboarding, Onboarding Item. Agent-first system of record: entities,
+  relationships, roles, permissions, rules and business logic, from a data
+  model driven by metadata.
 ---
 
 # SMP Playbook
@@ -18,54 +18,144 @@ Build a SaaS Management Platform (SMP) module on the
 [Semantius](https://www.semantius.com) operational data platform.
 Whether it already exists on the user's instance is unknown until the
 module-exists check below. If it exists, extend it. If it does not
-exist, build it new. The user's request, in domain-name-only form:
+exist, build it new.
 
-> "Build my SaaS Management Platform (SMP) module with Semantius."
-
-Features. The core feature is always included. Common features
-are included in the common setup. Also available features are
-included only when the user chooses them in the questionnaire.
-Every entity, list and platform label belongs to exactly one
-feature, adjusted only by naming rules and by deduplication
-against the user's instance. A conditional entity belongs to its
-feature and is created only when the named modeling answer is
-chosen.
+Features. The core features are always included. Common features are
+included in the common setup. Also available features are included only when
+the user chooses them in the questionnaire. Every entity and enum belongs to
+every feature that needs it and is built once, when at least one of its
+features is included, adjusted only by naming rules and by deduplication
+against the user's instance.
 
 **Core:**
 
-- SaaS application inventory. Entities: Department, Employee, Integration,
-  SaaS Application, Vendor. Conditional entities: Application Ownership (only
-  when modeling question 3 answer b is chosen). Lists: Application Category,
-  Discovery Source.
+- Application inventory. Entities: Application, Department, Vendor. Enums:
+  Application Category.
+- Contract management. Entities: Contract, Application, Vendor.
+- License management. Entities: License, Application.
+- Application accounts. Entities: Application Account, Application,
+  Employee.
 
 **Common:**
 
-- Contracts and renewals. Entities: Contract, Renewal. Conditional entities:
-  Contract Line Item (only when modeling question 1 answer a is chosen).
-- License and usage optimization. Entities: Application Usage, License,
-  Optimization Opportunity. Conditional entities: License Assignment (only
-  when modeling question 2 answer a is chosen), License Reclaim Rule Template
-  (only when modeling question 4 answer b is chosen).
-- Access requests, provisioning and reviews. Entities: Access Policy, Access
-  Request, Access Review, Access Review Item, Application Account.
-- SaaS spend management. Entities: Application Budget, Software Expense.
+- Renewal management. Entities: Renewal, Application, Contract.
+- Employee offboarding. Entities: Offboarding, Offboarding Item, Application
+  Account, Employee, License Assignment.
+- Spend tracking. Entities: Spend Transaction, Application, Vendor.
+- Application discovery. Entities: Discovered Application, Application.
+  Enums: Discovery Source.
+- Access requests. Entities: Access Request, Application, Application
+  Account, Employee.
+- New software requests. Entities: Software Request, Application, Employee.
+- Usage tracking. Entities: Usage Record, Application, Application Account,
+  Employee.
+- Employee onboarding. Entities: Onboarding, Application, Application
+  Account, Employee, License Assignment, Onboarding Item.
 
 **Also available:**
 
-- Security and compliance reviews. Entities: Compliance Certification, Risk
-  Finding, Security Review.
-- Software requests and approvals. Entities: Approval Step, Software
-  Request.
+- License assignments. Entities: License Assignment, Employee, License.
+- Vendor contacts. Entities: Vendor Contact, Vendor.
+- Application owners. Entities: Application Owner, Application, Employee.
+  Enums: Ownership Role.
+- Security reviews. Entities: Security Review, Application.
+- Access reviews. Entities: Access Review, Access Review Item, Application,
+  Application Account, Employee.
+- License reclamation. Entities: License Reclamation, Employee, License,
+  License Assignment, Usage Record.
+- Software budgets. Entities: Software Budget, Department, Spend
+  Transaction.
 
-Similar products: BetterCloud, Torii, Zluri, 1Password SaaS Manager, Zylo.
+**Implementation notes (not part of the build):**
+
+What systems of this kind usually do with these entities beyond keeping
+their records, such as exchanging data with another system. The module works
+without it, with records entered by hand. Set none of it up during the
+build, and do not ask about it. Step 5 writes it down for the user.
+
+- Application discovery from sign-in system (Application Account,
+  Discovered Application): Read the applications and sign-ins from the
+  company's sign-in service on a schedule.
+- Account and license sync from applications (Application Account,
+  License, License Assignment, Usage Record): Read accounts, licenses and
+  last use from each connected application.
+- Employee sync from the HR system (Department, Employee): Read new,
+  changed and departing employees from the HR system.
+- Spend import (Spend Transaction): Read software charges from accounting,
+  card and expense systems and match them to applications.
+
+**On request:**
+
+These features are not part of the setup or the questionnaire. Step 3 tells
+the user that they exist. Show the whole list when the user wants to see it.
+When the user asks for one, in the initial request or later, build it with
+these entities as the starting point. Reuse the ones the module already has.
+
+- Access templates. Entities: Access Template, Access Template Item,
+  Application, Department, Onboarding.
+- Application roles. Entities: Application, Application Account,
+  Application Role.
+- Multi-step approvals. Entities: Access Request, Approval, Approval Rule,
+  Approval Step, Employee, Software Request.
+- Compliance certificates. Entities: Compliance Certificate, Vendor.
+- Savings tracking. Entities: Application, Savings Opportunity.
+- Consumption tracking. Entities: Application, Consumption Record.
+- Cost allocation. Entities: Application, Cost Allocation, Department,
+  Spend Transaction.
+- Contract line items. Entities: Application, Contract, Contract Line.
+- App catalog. Entities: App Catalog Entry, Application.
+- Connected app permissions. Entities: App Permission Grant, Application,
+  Employee.
+- Data agreements. Entities: Data Agreement, Vendor.
+- Employee role changes. Entities: Application Account, Employee, Role
+  Change, Role Change Item.
+- Application comparison. Entities: Application, Application Comparison,
+  Application Function.
+- AI agents. Entities: AI Agent, Application, Employee.
+- Data inventory by application. Entities: Application, Application Data.
+- Application feedback. Entities: Application, Application Survey,
+  Employee, Survey Response.
+- Application instances. Entities: Application, Application Instance.
+- Security questionnaires. Entities: Questionnaire Answer, Questionnaire
+  Question, Security Questionnaire, Security Review.
+- Service accounts. Entities: Application, Employee, Service Account.
+- Application retirement. Entities: Application, Application Retirement,
+  Contract.
+- Payment methods. Entities: Application, Employee, Payment Method.
+- Vendor quotes. Entities: Application, Vendor, Vendor Quote.
+- Segregation of duties. Entities: Application Account, Application Role,
+  Employee, Segregation of Duties Rule, Segregation of Duties Violation.
+- Cost allocation by cost center. Entities: Application, Cost Allocation,
+  Cost Center, Spend Transaction.
+- Role assignments. Entities: Application Account, Application Role, Role
+  Assignment.
+
+**Related domains:**
+
+These are separate systems next to this one, not part of this module, each
+with the entities it shares with this playbook. A shared entity may already
+exist on the instance, also under another name: look for it first and link
+to it.
+
+- Identity and access management (Employee)
+- IT service management (Employee)
+- IT asset management (Department, Employee, Vendor)
+- Procurement (Cost Center, Department, Vendor)
+- Accounting and expense management (Cost Center, Department, Employee,
+  Vendor)
+- Human resources (Cost Center, Department, Employee)
+- Vendor risk management (Vendor)
+
+Similar products: BetterCloud, Torii, Zluri, Zylo, CloudEagle.ai, Lumos,
+1Password SaaS Manager, Cledara, Josys.
 
 **Notes (modeling facts the build applies):**
 
-- SaaS Application is one entity for discovered and sanctioned applications,
-  with sanction status and discovery source on the application.
-- Employee access to a SaaS Application goes through Application Account,
-  which carries role, status, and created and last login dates.
-- Subscription terms sit on Contract in the common setup.
+- Vendor records in two separate fields whether a business associate
+  agreement and a service provider privacy agreement are signed (HIPAA,
+  CCPA).
+- Application records whether it holds customer information (FTC Safeguards
+  Rule).
 
 Requirements, checked first in step 1. Nothing is built before
 they are met. Anything missing is offered together, not one
@@ -124,100 +214,53 @@ up front.
    twin. Inspect existing entities (users, departments, people)
    and reuse them through the companion skill's deduplication.
 
-3. **Questionnaire or common answers.** The features above and the
-   modeling questions below decide the scope. Fields, lifecycle
+3. **Questionnaire or common setup.** The features above decide the
+   scope: every entity is in at least one of them. Fields, lifecycle
    states, who takes each step and the instance comparison are
-   left to the companion skill. Do not present entities,
-   relationships, states, cardinalities or roles before this step.
-   The companion skill shows the decided entity list once, before
-   anything is created.
+   left to the companion skill. Start with the features. The
+   companion skill shows the full entity list after this step,
+   before anything is created. If the user asks for details
+   earlier, show them.
 
-   First read the initial request against the features and modeling
-   questions below. A feature or modeling choice the request already
-   answers, in either direction, is taken as answered and is not asked
-   again.
+   First read the initial request against the features above. A feature the
+   request already asks for or rules out is taken as answered and is not
+   asked again.
 
    Then ask upfront: "We recommend a short questionnaire first, so the setup
-   fits your company. Or we can implement the common answers now."
+   fits your company. Or we can implement the common setup now." In the same
+   message, tell the user what else is possible: "On request we can also add
+   Access templates, Application roles, Multi-step approvals, Compliance
+   certificates, Savings tracking and 20 more. Just ask if you want to see
+   the full list." This is information, not a question.
 
-   If the user chooses the common answers, or gives no preference, include
-   the core feature and the common features (Contracts and renewals, License
-   and usage optimization, Access requests, provisioning and reviews, SaaS
-   spend management), apply any feature choices already named in the
-   request, and use the default modeling answers for included features. Also
-   available features (Security and compliance reviews, Software requests
-   and approvals) are included only when the request or questionnaire
-   chooses them.
+   If the user chooses the common setup, or gives no preference, include the
+   core features and the common features (Renewal management, Employee
+   offboarding, Spend tracking, Application discovery, Access requests, New
+   software requests, Usage tracking, Employee onboarding), and apply any
+   feature choices already named in the request. Also available features
+   (License assignments, Vendor contacts, Application owners, Security
+   reviews, Access reviews, License reclamation, Software budgets) are
+   included only when the request or questionnaire chooses them.
 
-   If the user chooses the questionnaire, ask one bundled optional-features
-   question listing the common features and the also available features. The
-   core feature is always included. Ask which optional features to add or
-   remove, and take the answer in one reply. An included feature brings all
-   its entities, lists and platform labels. Its conditional entities are
-   created only when the named modeling answer is chosen. A feature that is
-   not included brings none of them.
+   If the user chooses the questionnaire, ask which features to include, in
+   two messages. The core features are always included and are not listed.
+   List the common features with the entities each holds, say "We recommend
+   including all of these" and ask whether the user wants them all. The
+   reply is "all", "none" or the features the user wants. After the answer,
+   list the also available features the same way, without a recommendation,
+   and ask "Do you want any of these too?" The reply is "none", "all" or the
+   features the user wants. With one feature in a list, ask in the singular.
+   An included feature brings all its entities and enums. A feature that is
+   not included brings none of them. An entity that an included feature also
+   has is still built.
 
-   Then ask the modeling questions below one per message, in list order: the
-   question, the facts behind it, and its lettered answers in the same
-   message, then wait for the answer before the next. Skip a modeling
-   question when its feature was not included. Never ask for reply codes.
-
-   **Modeling question 1: Does Contract link directly to SaaS Application,
-   or through Contract Line Item?**
-
-   Facts: Through Contract Line Item in 3 of 5, settled in 2 of those, with
-   Zylo, 1Password SaaS Manager and Zluri as evidence. Direct in 2, with
-   Torii as evidence in one checked case.
-
-   - **a.** Through Contract Line Item, which carries quantity, price and
-     term per application (common answer, default) → adds Contract Line Item
-   - **b.** Directly to SaaS Application → no Contract Line Item; amounts
-     and quantities sit on Contract
-
-   **Modeling question 2: Does Employee hold a license directly, or through
-   License Assignment?**
-
-   Facts: Through License Assignment in 4 of 5 runs, settled in 2 of those
-   runs, with Zylo, Zluri and 1Password SaaS Manager as evidence. Direct in
-   1 run, with no vendor evidence checked for that answer.
-
-   - **a.** Through License Assignment, which carries assigned date, status
-     and last activity (common answer, default) → adds License Assignment
-   - **b.** Directly → no License Assignment; License links directly to each
-     Employee holding a seat, with no assignment history
-
-   **Modeling question 3: Does SaaS Application link directly to its owner,
-   or through Application Ownership?**
-
-   Facts: Direct in all 5 runs. Torii, Zluri and Zylo are the checked
-   evidence for a direct owner link.
-
-   - **a.** Directly to its owner Employee and owning Department (common
-     answer, default) → no Application Ownership; current owner only
-   - **b.** Through Application Ownership, which carries owner role, start
-     and end dates → adds Application Ownership
-
-   **Modeling question 4: Where are license reclaim and inactivity
-   thresholds defined?**
-
-   Facts: Defined once in all 5 runs, with no vendor evidence checked for
-   this question. Templates by application category and a threshold for each
-   application are the other answers the runs found.
-
-   - **a.** Once for all applications (common answer, default) → one
-     threshold rule for every License, no template entity
-   - **b.** In a template picked by application category → adds License
-     Reclaim Rule Template
-   - **c.** Separately for each application → each SaaS Application carries
-     its own threshold, no template entity
-
-   After the questionnaire or common answers, do not ask a second scope
+   After the questionnaire or the common setup, do not ask a second scope
    question.
 
 4. **Build** per the companion skill, as module
    "SaaS Management Platform" with slug `smp`, exactly
    that name and slug, so the next run's check finds it. The
-   decided entity list, adjusted by the modeling answers, is the
+   entity list of the included features is the
    decided scope. Hand it over as decided. Confirm it with the
    user as yes, or add, drop or rename. Never ask all-entities
    versus core-entities. That re-decides scope the user already
@@ -232,3 +275,20 @@ up front.
    are the headline result and must always be shown. Never omit
    them, paraphrase them, or partially restate them. Never skip
    the verification run that produces them.
+
+   Before that response, write `smp-automations-requirements.md` with the
+   implementation notes whose entities are all in the module now, in the
+   folder you work in, or hand it to the user as a file when there is none.
+   A note with an entity that was not built is left out. For each one: what
+   has to happen, the entities it works with, how the work is done by hand
+   until then, and what is to be decided (the tool, the connection, how
+   often). Set nothing up and ask nothing. When no note is left, write no
+   file.
+
+   After the counts, tell the user in one sentence where the file is and
+   that the module works without it.
+
+   The user can have any of them set up later, in a separate session, or
+   connect it with a tool such as Zapier. When you are asked to, pick the
+   most direct way the other tool supports: a webhook if it can send its
+   changes, otherwise a schedule for the agent, otherwise a file import.
