@@ -68,10 +68,13 @@ against the user's instance.
 
 **Implementation notes (not part of the build):**
 
-What systems of this kind usually do with these entities beyond keeping
-their records, such as exchanging data with another system. The module works
-without it, with records entered by hand. Set none of it up during the
-build, and do not ask about it. Step 5 writes it down for the user.
+What systems of this kind can do with these entities beyond keeping their
+records, such as exchanging data with another system, the most used first.
+The module works without it, with records entered by hand. A note belongs to
+all the entities it names: when one of them is not built, because the user
+left out its feature or the entity, the note is dropped too. Set none of it
+up during the build, and do not ask about it. Step 5 writes it down for the
+user.
 
 - Application discovery from sign-in system (Application Account,
   Discovered Application): Read the applications and sign-ins from the
@@ -83,6 +86,48 @@ build, and do not ask about it. Step 5 writes it down for the user.
   changed and departing employees from the HR system.
 - Spend import (Spend Transaction): Read software charges from accounting,
   card and expense systems and match them to applications.
+- Automatic account creation and removal (Application Account, License
+  Assignment, Offboarding Item): Create, change or remove accounts and
+  licenses directly in the connected applications.
+- Requests and approvals in chat (Access Request): Let employees ask and
+  approvers decide inside Slack or Microsoft Teams.
+- Application catalog data (Application, Compliance Certificate): Fill in
+  description, category and security facts of an application from a
+  maintained catalog.
+- Application discovery by browser extension (Discovered Application,
+  Usage Record): Detects applications employees open in the browser through
+  an extension on company computers.
+- Contract data extraction (Contract): Read an uploaded contract file and
+  fill in dates, values and licenses.
+- Revoking outside app permissions (App Permission Grant): Withdraw the
+  permissions of an outside app in Google Workspace or Microsoft 365.
+- Help desk ticket exchange (Access Request, Offboarding Item): Open a
+  ticket in the service desk for manual access work and read its status
+  back.
+- Price benchmark comparison (Contract, Renewal): Compare a contract's
+  prices with what other companies pay, from a maintained price database.
+- Automatic license reclamation (License Assignment, License Reclamation):
+  Regularly find unused licenses and downgrade or remove them in the
+  application.
+- License check with the holder in chat (License Assignment, License
+  Reclamation): Ask the holder of an unused license in Slack or Microsoft
+  Teams and record the answer.
+- Vendor risk data lookup (Application, Compliance Certificate): Fetches
+  security ratings, certificates and breach history of an application from
+  an outside catalog.
+- Application discovery from device management (Discovered Application,
+  Discovery Source): Reads installed applications from the device management
+  system or an agent on company computers.
+- Application discovery from email (Discovered Application, Discovery
+  Source): Scans the header data of company email for sign-ups and sign-ins
+  to applications.
+- Contract and purchase exchange (Contract, Software Request): Exchange
+  contracts and approved purchases with a contract or purchasing system.
+- Invoice collection (Spend Transaction): Collect software invoices from
+  email and vendor portals and match them to charges.
+- Virtual cards for subscriptions (Application, Payment Method): Issue a
+  payment card with its own limit for each subscription and freeze it on
+  cancellation.
 
 **On request:**
 
@@ -279,9 +324,9 @@ up front.
    Before that response, write `smp-automations-requirements.md` with the
    implementation notes whose entities are all in the module now, in the
    folder you work in, or hand it to the user as a file when there is none.
-   A note with an entity that was not built is left out. For each one: what
-   has to happen, the entities it works with, how the work is done by hand
-   until then, and what is to be decided (the tool, the connection, how
+   Leave out every note with an entity that was not built. For each one:
+   what has to happen, the entities it works with, how the work is done by
+   hand until then, and what is to be decided (the tool, the connection, how
    often). Set nothing up and ask nothing. When no note is left, write no
    file.
 
