@@ -3,13 +3,13 @@ name: smp-playbook
 description: >-
   Build a free SaaS Management Platform (SMP) module on Semantius. Use for
   requests to build an SMP, saas management, shadow it or saas license
-  management system, in any wording. Typical entities: Application,
-  Department, Vendor, Contract, License, Application Account, Employee,
-  Renewal, Offboarding, Offboarding Item, License Assignment, Spend
-  Transaction, Discovered Application, Access Request, Software Request, Usage
-  Record, Onboarding, Onboarding Item. Agent-first system of record: entities,
-  relationships, roles, permissions, rules and business logic, from a data
-  model driven by metadata.
+  management system, in any wording. Typical entities: Applications,
+  Departments, Employees, Vendors, Contracts, Application Accounts, License
+  Assignments, Licenses, Renewals, Discovered Applications, Access Removals,
+  Offboardings, Spend Transactions, Access Requests, Usage Records, Access
+  Grants, Onboardings, Application Owners. Agent-first system of record:
+  entities, relationships, roles, permissions, rules and business logic, from
+  a data model driven by metadata.
 ---
 
 # SMP Playbook
@@ -29,42 +29,46 @@ against the user's instance.
 
 **Core:**
 
-- Application inventory. Entities: Application, Department, Vendor. Enums:
-  Application Category.
-- Contract management. Entities: Contract, Application, Vendor.
-- License management. Entities: License, Application.
-- Application accounts. Entities: Application Account, Application,
-  Employee.
+- Application inventory. Entities: Applications, Departments, Employees,
+  Vendors. Enums: Application Category.
+- Contracts. Entities: Contracts, Vendors. Enums: Contract Type.
+- Application accounts. Entities: Application Accounts, Departments,
+  Employees.
+- License management. Entities: License Assignments, Licenses, Application
+  Accounts, Employees.
 
 **Common:**
 
-- Renewal management. Entities: Renewal, Application, Contract.
-- Employee offboarding. Entities: Offboarding, Offboarding Item, Application
-  Account, Employee, License Assignment.
-- Spend tracking. Entities: Spend Transaction, Application, Vendor.
-- Application discovery. Entities: Discovered Application, Application.
-  Enums: Discovery Source.
-- Access requests. Entities: Access Request, Application, Application
-  Account, Employee.
-- New software requests. Entities: Software Request, Application, Employee.
-- Usage tracking. Entities: Usage Record, Application, Application Account,
-  Employee.
-- Employee onboarding. Entities: Onboarding, Application, Application
-  Account, Employee, License Assignment, Onboarding Item.
+- Renewals. Entities: Renewals, Contracts, Employees.
+- Application discovery. Entities: Discovered Applications. Enums: Discovery
+  Source.
+- Employee offboarding access. Entities: Access Removals, Offboardings,
+  Application Accounts, Employees, License Assignments.
+- Spend tracking. Entities: Spend Transactions, Departments, Vendors. Enums:
+  Payment Method.
+- Access requests. Entities: Access Requests, Application Accounts,
+  Employees.
+- Usage tracking. Entities: Usage Records, Application Accounts, Employees.
+- Employee onboarding access. Entities: Access Grants, Onboardings,
+  Application Accounts, Employees.
+- Several owners per application. Entities: Application Owners, Employees.
+  Enums: Owner Role.
 
 **Also available:**
 
-- License assignments. Entities: License Assignment, Employee, License.
-- Vendor contacts. Entities: Vendor Contact, Vendor.
-- Application owners. Entities: Application Owner, Application, Employee.
-  Enums: Ownership Role.
-- Security reviews. Entities: Security Review, Application.
-- Access reviews. Entities: Access Review, Access Review Item, Application,
-  Application Account, Employee.
-- License reclamation. Entities: License Reclamation, Employee, License,
-  License Assignment, Usage Record.
-- Software budgets. Entities: Software Budget, Department, Spend
-  Transaction.
+- New software requests. Entities: Software Requests, Departments,
+  Employees.
+- Security reviews. Entities: Security Reviews, Vendors. Enums: Data Type,
+  Risk Level.
+- Access reviews. Entities: Access Review Items, Access Reviews, Application
+  Accounts, Employees.
+- License reclamation. Entities: License Reclamations, Application Accounts,
+  Employees, License Assignments, Licenses, Usage Records.
+- Vendor contacts. Entities: Vendor Contacts, Vendors.
+- Contract line items. Entities: Contract Line Items, Contracts, Licenses.
+- Access bundles. Entities: Access Bundle Items, Access Bundles, Access
+  Grants, Departments, Employees, Onboardings.
+- Application roles. Entities: Application Roles, Application Accounts.
 
 **On request:**
 
@@ -73,44 +77,48 @@ the user that they exist. Show the whole list when the user wants to see it.
 When the user asks for one, in the initial request or later, build it with
 these entities as the starting point. Reuse the ones the module already has.
 
-- Access templates. Entities: Access Template, Access Template Item,
-  Application, Department, Onboarding.
-- Application roles. Entities: Application, Application Account,
-  Application Role.
-- Multi-step approvals. Entities: Access Request, Approval, Approval Rule,
-  Approval Step, Employee, Software Request.
-- Compliance certificates. Entities: Compliance Certificate, Vendor.
-- Savings tracking. Entities: Application, Savings Opportunity.
-- Consumption tracking. Entities: Application, Consumption Record.
-- Cost allocation. Entities: Application, Cost Allocation, Department,
-  Spend Transaction.
-- Contract line items. Entities: Application, Contract, Contract Line.
-- App catalog. Entities: App Catalog Entry, Application.
-- Connected app permissions. Entities: App Permission Grant, Application,
-  Employee.
-- Data agreements. Entities: Data Agreement, Vendor.
-- Employee role changes. Entities: Application Account, Employee, Role
-  Change, Role Change Item.
-- Application comparison. Entities: Application, Application Comparison,
-  Application Function.
-- AI agents. Entities: AI Agent, Application, Employee.
-- Data inventory by application. Entities: Application, Application Data.
-- Application feedback. Entities: Application, Application Survey,
-  Employee, Survey Response.
-- Application instances. Entities: Application, Application Instance.
-- Security questionnaires. Entities: Questionnaire Answer, Questionnaire
-  Question, Security Questionnaire, Security Review.
-- Service accounts. Entities: Application, Employee, Service Account.
-- Application retirement. Entities: Application, Application Retirement,
-  Contract.
-- Payment methods. Entities: Application, Employee, Payment Method.
-- Vendor quotes. Entities: Application, Vendor, Vendor Quote.
-- Segregation of duties. Entities: Application Account, Application Role,
-  Employee, Segregation of Duties Rule, Segregation of Duties Violation.
-- Cost allocation by cost center. Entities: Application, Cost Allocation,
-  Cost Center, Spend Transaction.
-- Role assignments. Entities: Application Account, Application Role, Role
-  Assignment.
+- Software budgets. Entities: Budgets, Departments, Spend Transactions.
+- Data protection agreements. Entities: Data Protection Agreements,
+  Vendors.
+- Compliance certifications. Entities: Compliance Certifications, Vendors.
+- Multi-step access approvals. Entities: Access Approvals, Access
+  Requests, Approval Rules, Approval Steps, Employees, Software Requests.
+- Savings opportunities. Entities: Savings Opportunities.
+- Connected app permissions. Entities: Employees, OAuth Grants.
+- Access request policies. Entities: Access Request Policies, Access
+  Requests.
+- Offboarding checklists per application. Entities: Access Removals,
+  Employees, Offboarding Checklist Items, Offboardings.
+- Access by group. Entities: Access Bundle Items, Access Bundles, Employee
+  Group Members, Employee Groups, Employees.
+- Application rationalization. Entities: Rationalization Candidates,
+  Rationalization Reviews.
+- Consumption tracking. Entities: Consumption Records, Contracts.
+- Cost allocation. Entities: Cost Allocations, Departments, Spend
+  Transactions.
+- Invoices. Entities: Contracts, Invoices, Vendors.
+- Job change access. Entities: Access Changes, Application Accounts,
+  Employees, Job Changes.
+- Non-human identities. Entities: Employees, Non-Human Identities.
+- Application instances. Entities: Application Instances.
+- Data types in applications. Entities: Application Data Types.
+- Security questionnaires. Entities: Questionnaire Answers, Questionnaire
+  Questions, Security Questionnaires.
+- Application surveys. Entities: Application Surveys, Employees, Survey
+  Responses.
+- Purchase order tracking. Entities: Purchase Order Lines, Purchase
+  Orders, Spend Transactions, Vendors.
+- Vendor quotes. Entities: Renewals, Software Requests, Vendor Quotes,
+  Vendors.
+- Price benchmarks. Entities: Contracts, Price Benchmarks.
+- Segregation of duties. Entities: Application Roles, Employees,
+  Segregation of Duties Policies, Segregation of Duties Violations.
+- Cost center allocation. Entities: Cost Allocations, Cost Centers, Spend
+  Transactions.
+- Questionnaire templates. Entities: Questionnaire Questions,
+  Questionnaire Templates, Security Questionnaires.
+- Several roles per account. Entities: App Role Assignments, Application
+  Accounts, Application Roles.
 
 **Related domains:**
 
@@ -119,23 +127,24 @@ with the entities it shares with this playbook. A shared entity may already
 exist on the instance, also under another name: look for it first and link
 to it.
 
-- Identity and access management (Employee)
-- IT service management (Employee)
-- IT asset management (Department, Employee, Vendor)
-- Procurement (Cost Center, Department, Vendor)
-- Accounting and expense management (Cost Center, Department, Employee,
-  Vendor)
-- Human resources (Cost Center, Department, Employee)
-- Vendor risk management (Vendor)
+- Identity and access management (Employee Groups, Employees)
+- Human resources (Cost Centers, Departments, Employees)
+- Accounting and expense management (Cost Centers, Departments, Employees,
+  Purchase Orders, Vendors)
+- Procurement (Cost Centers, Departments, Purchase Orders, Vendors)
+- IT service management (Departments, Employee Groups, Employees)
+- Hardware asset management (Departments, Employees)
+- Contract lifecycle management (Vendors)
+- Third-party risk management (Vendors)
+- Data loss prevention
 
-Similar products: BetterCloud, Torii, Zluri, Zylo, CloudEagle.ai, Lumos,
-1Password SaaS Manager, Cledara, Josys.
+Similar products: BetterCloud, Torii, Zluri, Zylo, 1Password SaaS Manager,
+CloudEagle, Lumos.
 
 **Notes (modeling facts the build applies):**
 
-- Vendor records in two separate fields whether a business associate
-  agreement and a service provider privacy agreement are signed (HIPAA,
-  CCPA).
+- Vendor records the signed date of its business associate agreement and of
+  its privacy agreement (health privacy law, California privacy law).
 - Application records whether it holds customer information (FTC Safeguards
   Rule).
 
@@ -149,58 +158,42 @@ left out its feature or the entity, the note is dropped too. Set none of it
 up during the build, and do not ask about it. Step 5 writes it down for the
 user.
 
-- Application discovery from sign-in system (Application Account,
-  Discovered Application): Read the applications and sign-ins from the
-  company's sign-in service on a schedule.
-- Account and license sync from applications (Application Account,
-  License, License Assignment, Usage Record): Read accounts, licenses and
-  last use from each connected application.
-- Employee sync from the HR system (Department, Employee): Read new,
-  changed and departing employees from the HR system.
-- Spend import (Spend Transaction): Read software charges from accounting,
-  card and expense systems and match them to applications.
-- Automatic account creation and removal (Application Account, License
-  Assignment, Offboarding Item): Create, change or remove accounts and
-  licenses directly in the connected applications.
-- Requests and approvals in chat (Access Request): Let employees ask and
-  approvers decide inside Slack or Microsoft Teams.
-- Application catalog data (Application, Compliance Certificate): Fill in
-  description, category and security facts of an application from a
-  maintained catalog.
-- Application discovery by browser extension (Discovered Application,
-  Usage Record): Detects applications employees open in the browser through
-  an extension on company computers.
-- Contract data extraction (Contract): Read an uploaded contract file and
-  fill in dates, values and licenses.
-- Revoking outside app permissions (App Permission Grant): Withdraw the
-  permissions of an outside app in Google Workspace or Microsoft 365.
-- Help desk ticket exchange (Access Request, Offboarding Item): Open a
-  ticket in the service desk for manual access work and read its status
-  back.
-- Price benchmark comparison (Contract, Renewal): Compare a contract's
-  prices with what other companies pay, from a maintained price database.
-- Automatic license reclamation (License Assignment, License Reclamation):
-  Regularly find unused licenses and downgrade or remove them in the
-  application.
-- License check with the holder in chat (License Assignment, License
-  Reclamation): Ask the holder of an unused license in Slack or Microsoft
-  Teams and record the answer.
-- Vendor risk data lookup (Application, Compliance Certificate): Fetches
-  security ratings, certificates and breach history of an application from
-  an outside catalog.
-- Application discovery from device management (Discovered Application,
-  Discovery Source): Reads installed applications from the device management
-  system or an agent on company computers.
-- Application discovery from email (Discovered Application, Discovery
-  Source): Scans the header data of company email for sign-ups and sign-ins
-  to applications.
-- Contract and purchase exchange (Contract, Software Request): Exchange
-  contracts and approved purchases with a contract or purchasing system.
-- Invoice collection (Spend Transaction): Collect software invoices from
-  email and vendor portals and match them to charges.
-- Virtual cards for subscriptions (Application, Payment Method): Issue a
-  payment card with its own limit for each subscription and freeze it on
-  cancellation.
+- User and sign-in import from the identity provider (Application
+  Accounts, Discovered Applications): Read people, applications and sign-ins
+  from the company's single sign-on system on a schedule.
+- License and usage import from apps (Application Accounts, License
+  Assignments, Usage Records): Read accounts, licenses and last use from
+  each connected application on a schedule.
+- Employee import from the HR system (Departments, Employees): Read new,
+  changed and leaving employees and their departments from the HR system.
+- Payment import from finance systems (Spend Transactions): Read software
+  payments from the accounting, expense and company card systems and match
+  them to applications.
+- Account creation and removal in apps (Access Grants, Access Removals,
+  Application Accounts, License Assignments): Create, change or close the
+  account in the application itself.
+- Application profiles from a product catalog (Applications): Fill in
+  vendor, category and security details of an application from a maintained
+  outside catalog.
+- Requests and approvals in chat (Access Requests): Let people ask for
+  access and approve it inside Slack or Microsoft Teams.
+- Contract reading (Contracts): Read dates, prices and terms out of an
+  uploaded contract file and fill in the contract.
+- Ticket exchange with the help desk (Access Removals, Access Requests):
+  Open a ticket in the help desk for work that must be done by hand and read
+  back its status.
+- Browser-based app discovery (Discovered Applications, Usage Records):
+  Use a browser extension to see which web applications employees open.
+- Automatic reclaim of unused licenses (License Assignments, License
+  Reclamations): Check for unused licenses on a schedule, ask the person,
+  and remove or downgrade the license in the application.
+- Blocking unapproved applications in the browser (Discovered
+  Applications): Warn or stop employees in the browser when they open an
+  application that is not approved.
+- Market price comparison (Contracts, Renewals): Compare the price of a
+  contract with prices other customers pay, from an outside price database.
+- Contract import from other systems (Contracts): Bring in signed
+  contracts from the contract or purchasing system.
 
 Requirements, checked first in step 1. Nothing is built before
 they are met. Anything missing is offered together, not one
@@ -274,18 +267,19 @@ up front.
    Then ask upfront: "We recommend a short questionnaire first, so the setup
    fits your company. Or we can implement the common setup now." In the same
    message, tell the user what else is possible: "On request we can also add
-   Access templates, Application roles, Multi-step approvals, Compliance
-   certificates, Savings tracking and 20 more. Just ask if you want to see
-   the full list." This is information, not a question.
+   Software budgets, Data protection agreements, Compliance certifications,
+   Multi-step access approvals, Savings opportunities and 21 more. Just ask
+   if you want to see the full list." This is information, not a question.
 
    If the user chooses the common setup, or gives no preference, include the
-   core features and the common features (Renewal management, Employee
-   offboarding, Spend tracking, Application discovery, Access requests, New
-   software requests, Usage tracking, Employee onboarding), and apply any
-   feature choices already named in the request. Also available features
-   (License assignments, Vendor contacts, Application owners, Security
-   reviews, Access reviews, License reclamation, Software budgets) are
-   included only when the request or questionnaire chooses them.
+   core features and the common features (Renewals, Application discovery,
+   Employee offboarding access, Spend tracking, Access requests, Usage
+   tracking, Employee onboarding access, Several owners per application),
+   and apply any feature choices already named in the request. Also
+   available features (New software requests, Security reviews, Access
+   reviews, License reclamation, Vendor contacts, Contract line items,
+   Access bundles, Application roles) are included only when the request or
+   questionnaire chooses them.
 
    If the user chooses the questionnaire, ask which features to include, in
    two messages. The core features are always included and are not listed.

@@ -20,7 +20,7 @@ import { spawnSync } from "node:child_process";
 
 const MODULE_NAME = "SaaS Management Platform";
 const MODULE_SLUG = "smp";
-const KEY_ENTITIES: string[] = ["Application","Department","Vendor","Contract","License","Application Account","Employee","Renewal","Offboarding","Offboarding Item","License Assignment","Spend Transaction","Discovered Application","Access Request","Software Request","Usage Record","Onboarding","Onboarding Item","Vendor Contact","Application Owner","Security Review","Access Review","Access Review Item","License Reclamation","Software Budget"];
+const KEY_ENTITIES: string[] = ["Applications","Departments","Employees","Vendors","Contracts","Application Accounts","License Assignments","Licenses","Renewals","Discovered Applications","Access Removals","Offboardings","Spend Transactions","Access Requests","Usage Records","Access Grants","Onboardings","Application Owners","Software Requests","Security Reviews","Access Review Items","Access Reviews","License Reclamations","Vendor Contacts","Contract Line Items","Access Bundle Items","Access Bundles","Application Roles"];
 
 type Module = { id: number; module_name: string; module_slug: string };
 type Entity = {
